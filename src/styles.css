@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", sans-serif;
+  --color-forest: #163e35;
+}
+
+body {
+  @apply bg-[#fafaf6] text-[#183930] antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid #c18435;
+  outline-offset: 3px;
+}
