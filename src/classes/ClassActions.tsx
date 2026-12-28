@@ -48,7 +48,7 @@ export function ClassActions({ course }: { course?: Course }) {
   }
 
   function remove(current: Course) {
-    if (window.confirm(`Permanently delete “${current.name}” and any associated materials? This cannot be undone.`)) {
+    if (window.confirm(`Permanently delete “${current.name}”? Assignments will be kept for reassignment. Class deletion cannot be undone.`)) {
       commit(() => classRepository.remove(current.id))
     }
   }
