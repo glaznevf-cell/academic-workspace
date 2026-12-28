@@ -1,3 +1,4 @@
+import { Appearance } from './Appearance'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Plus } from 'lucide-react'
 import { classRepository, type Course } from './repository'
@@ -36,7 +37,14 @@ export function ClassActions({ course }: { course?: Course }) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const value = (key: string) => String(data.get(key) ?? '').trim()
+    const image = value('preview') || undefined
+    const imageId = value('imageId') || undefined
+    if (!value('appearance') || (value('appearance') === 'Image' && !imageId && !image)) {
+      setError('Choose an image and wait for its preview, or select another appearance.')
+      return
+    }
     const details = {
+      subject: value('subject') || undefined, icon: value('icon') || undefined, imageId,
       name: value('name'), teacher: value('teacher'), semester: value('semester'),
       description: value('description'), color: value('color'),
     }
@@ -44,7 +52,7 @@ export function ClassActions({ course }: { course?: Course }) {
       setError('Enter a class name and semester. Spaces alone are invalid.')
       return
     }
-    commit(() => course ? classRepository.update(course.id, details) : classRepository.create(details))
+    commit(() => course ? classRepository.update(course.id, details, image) : classRepository.create(details, image))
   }
 
   function remove(current: Course) {
@@ -76,7 +84,7 @@ export function ClassActions({ course }: { course?: Course }) {
         setError('')
       }}
         className="m-auto w-[min(28rem,92vw)] rounded-lg border border-divider bg-surface p-5 text-ink backdrop:bg-black/40">
-        <form onSubmit={submit} className="grid gap-4">
+        <form onSubmit={submit} className="grid grid-cols-1 gap-3">
           <h2 className="text-section">{title}</h2>
           <label>Class name
             <input name="name" required className={field} defaultValue={course?.name} />
@@ -90,9 +98,7 @@ export function ClassActions({ course }: { course?: Course }) {
           <label>Description (optional)
             <textarea name="description" rows={3} className={field} defaultValue={course?.description} />
           </label>
-          <label className="flex items-center gap-3">Class color
-            <input type="color" name="color" className="h-10 w-14 cursor-pointer" defaultValue={course?.color ?? getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()} />
-          </label>
+          <Appearance course={course} disabled={busy} />
           {error && <p role="alert">{error}</p>}
           <div className="flex justify-end gap-2">
             <button type="button" className={button} onClick={() => dialog.current?.close()}>Cancel</button>

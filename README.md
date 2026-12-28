@@ -29,6 +29,13 @@ The local repository stores classes under `grove.classes.v1` in this browser on 
 Clearing site data removes them. There is no server backup or device sync. If the collection is unreadable,
 Grove preserves the original value and blocks changes. Use localhost or HTTPS for UUID generation.
 
+### Class appearance
+
+Choose a subject for an automatic icon, select an icon manually or upload a PNG, JPEG or WebP up to 5 MB.
+Grove crops the center square and saves a compressed thumbnail up to 96 × 96 pixels in IndexedDB
+(`grove.classImages`). The original file stays on your device. Save the class to apply replacements or removals.
+Missing images fall back to the subject icon. Classes without a subject use a book.
+
 ## Assignments and calendar
 
 Use `/assignments` or a class workspace to add work. Select a title to edit or delete it.
