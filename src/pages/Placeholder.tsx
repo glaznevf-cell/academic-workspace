@@ -12,8 +12,8 @@ export function Placeholder({ section }: { section: Section }) {
       </Link>
       <div className="mt-10">
         <Icon className={'rounded-xl p-3 ' + color} size={52} aria-hidden />
-        <h1 className="mt-5 text-3xl font-semibold">{name}</h1>
-        <p className="mt-3 text-slate-600">{description} · Coming soon</p>
+        <h1 className="mt-5 text-page">{name}</h1>
+        <p className="mt-3 text-muted">{description} · Coming soon</p>
       </div>
     </>
   )
