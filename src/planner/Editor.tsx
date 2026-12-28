@@ -1,3 +1,4 @@
+import { ClassSelect } from '../classes/ClassSelect'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { useClasses } from '../classes/useClasses'
@@ -24,6 +25,7 @@ function Editor({ planner, selection }: { planner: Planner, selection: Selection
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => { dialog.current?.showModal() }, [])
   const classId = task?.classId ?? selection.classId
+  const [selected, setSelected] = useState(classId ?? '')
   const missing = classId && !courses.some(course => course.id === classId)
   const blocked = kind === 'assignment' && !classId && !courses.length
 
@@ -52,11 +54,9 @@ function Editor({ planner, selection }: { planner: Planner, selection: Selection
           <label className="col-span-2">Title<input className={field} name="title" required defaultValue={original?.title} /></label>
           {kind === 'assignment' && <>
             <label className="col-span-2">Class
-              <select required className={field} name="classId" defaultValue={classId ?? ''}>
-                <option value="" disabled>Select a class</option>
+              <ClassSelect required className={field} value={selected} onChange={setSelected}>
                 {missing && <option value={classId}>Missing class · reassign when ready</option>}
-                {courses.map(c => <option key={c.id} value={c.id}>{c.name} · {c.semester}{c.archived && ' (archived)'}</option>)}
-              </select>
+              </ClassSelect>
             </label>
             <label>Type<select className={field} name="type" defaultValue={task?.type}>
               {types.map(x => <option key={x}>{x}</option>)}

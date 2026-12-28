@@ -1,4 +1,12 @@
-export interface ClassDetails {
+import { images } from './images.ts'
+
+export interface Identity {
+  subject?: string
+  icon?: string
+  imageId?: string
+}
+
+export interface ClassDetails extends Identity {
   name: string
   teacher: string
   semester: string
@@ -14,8 +22,8 @@ export interface Course extends ClassDetails {
 
 export interface ClassRepository {
   list(): Promise<Course[]>
-  create(details: ClassDetails): Promise<Course[]>
-  update(id: string, changes: ClassDetails | { archived: boolean }): Promise<Course[]>
+  create(details: ClassDetails, image?: string): Promise<Course[]>
+  update(id: string, changes: ClassDetails | { archived: boolean }, image?: string): Promise<Course[]>
   remove(id: string): Promise<Course[]>
 }
 
@@ -42,7 +50,12 @@ function read(): Course[] {
     || new Set(rows.map(c => c.id)).size !== rows.length) {
     throw new Error('Invalid class collection')
   }
-  return rows
+  return rows.map(row => {
+    for (const field of ['subject', 'icon', 'imageId'] as const) {
+      if (typeof row[field] !== 'string') delete row[field]
+    }
+    return row
+  })
 }
 
 function save(rows: Course[]) {
@@ -51,22 +64,45 @@ function save(rows: Course[]) {
   return rows
 }
 
+// Stage new images before updating the class reference. Only retire the old
+// thumbnail once the metadata write succeeds, including when storage is full.
+async function change(id: string, modify: (rows: Course[], imageId?: string) => Course[], image?: string) {
+  const staged = image ? await images.add(image) : undefined
+  let previous: string | undefined
+  let saved: Course[]
+  try {
+    const rows = read()
+    previous = rows.find(row => row.id === id)?.imageId
+    saved = save(modify(rows, staged))
+  } catch (error) {
+    if (staged) await images.remove(staged).catch(() => {})
+    throw error
+  }
+  if (previous && !saved.some(row => row.imageId === previous)) {
+    await images.remove(previous).catch(() => {})
+  }
+  return saved
+}
+
 export const classRepository: ClassRepository = {
   async list() {
     return read()
   },
-  async create(details) {
-    const course = {
-      ...details, id: crypto.randomUUID(), createdAt: new Date().toISOString(), archived: false,
-    }
-    return save([course, ...read()])
+  async create(details, image) {
+    const id = crypto.randomUUID()
+    return change(id, (rows, imageId) => [
+      { ...details, id, ...(imageId && { imageId }), createdAt: new Date().toISOString(), archived: false }, ...rows,
+    ], image)
   },
-  async update(id, changes) {
-    const rows = read()
-    if (!rows.some(c => c.id === id)) throw new Error('Class no longer exists')
-    return save(rows.map(c => c.id === id ? { ...c, ...changes } : c))
+  async update(id, changes, image) {
+    return change(id, (rows, imageId) => {
+      if (!rows.some(c => c.id === id)) throw new Error('Class no longer exists')
+      return rows.map(c => c.id === id
+        ? { ...c, ...changes, ...(imageId && { imageId }) }
+        : c)
+    }, image)
   },
   async remove(id) {
-    return save(read().filter(c => c.id !== id))
+    return change(id, rows => rows.filter(c => c.id !== id))
   },
 }

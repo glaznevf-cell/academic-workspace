@@ -1,3 +1,4 @@
+import { ClassMark } from '../classes/ClassMark'
 import { useClasses } from '../classes/useClasses'
 import { button } from './Editor'
 import type { Entry } from './repository'
@@ -14,8 +15,8 @@ export function EntryLink({ entry, planner, compact = false }: { entry: Entry, p
     <button className="block w-full min-w-0 cursor-pointer rounded-sm px-1 py-2 text-left wrap-anywhere hover:bg-hover"
       onClick={() => planner.open({ kind: entry.kind, original: entry })}>
       <span className={compact ? 'text-secondary' : 'text-item'}>
-        <span aria-hidden className="mr-1.5 inline-block size-2.5 rounded-sm border border-muted bg-accent"
-          style={{ backgroundColor: course?.color }} />
+        {course ? <span className="mr-1.5"><ClassMark course={course} small /></span>
+          : <span aria-hidden className="mr-1.5 inline-block size-2.5 rounded-sm bg-accent" />}
         {compact && time && time + ' '}
         <span className={task?.status === 'Completed' ? 'line-through' : ''}>{entry.title}</span>
       </span>

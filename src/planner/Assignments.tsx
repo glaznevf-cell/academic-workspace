@@ -1,3 +1,4 @@
+import { ClassSelect } from '../classes/ClassSelect'
 import { useState } from 'react'
 import { useClasses } from '../classes/useClasses'
 import { field, PlannerFeedback, primary } from './Editor'
@@ -41,11 +42,11 @@ export function Assignments() {
       </div>
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6 [&>label]:min-w-0">
         <label>Search<input className={field} type="search" placeholder="Title" value={search} onChange={e => setSearch(e.target.value)} /></label>
-        <label>Class<select className={field} value={course} onChange={e => setCourse(e.target.value)}>
-          <option value="">All classes</option>
-          {courses.map(c => <option key={c.id} value={c.id}>{c.name} · {c.semester}{c.archived && ' (archived)'}</option>)}
-          {missing.map((id,i) => <option key={id} value={id}>Missing class {i+1}</option>)}
-        </select></label>
+        <label>Class
+          <ClassSelect className={field} value={course} onChange={setCourse}>
+            {missing.map((id,i) => <option key={id} value={id}>Missing class {i+1}</option>)}
+          </ClassSelect>
+        </label>
         {keys.map(key => <label key={key}>{key[0]?.toUpperCase() + key.slice(1)}
           <select className={field} value={filters[key]} onChange={e => setFilters({ ...filters, [key]: e.target.value })}>
             <option value="">All</option>

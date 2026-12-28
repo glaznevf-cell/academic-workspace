@@ -45,7 +45,7 @@ export function Classes() {
                 <Link className="min-w-0 flex-1 basis-56 py-1 hover:text-accent hover:underline"
                   to={`/classes/${course.id}`}>
                   <ClassName course={course} />
-                  <p className="pl-5 text-secondary wrap-anywhere text-muted">
+                  <p className="pl-9 text-secondary wrap-anywhere text-muted">
                     {[course.semester, course.teacher, course.archived && 'Archived'].filter(Boolean).join(' · ')}
                   </p>
                 </Link>

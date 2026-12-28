@@ -44,7 +44,7 @@ export function Dashboard() {
               <Link key={course.id} to={`/classes/${course.id}`}
                 className="rounded-md border border-divider bg-surface p-3 hover:border-accent">
                 <ClassName course={course} />
-                <p className="mt-1 pl-5 text-secondary wrap-anywhere text-muted">{course.semester}</p>
+                <p className="mt-1 pl-9 text-secondary wrap-anywhere text-muted">{course.semester}</p>
               </Link>
             ))}
           </div>
