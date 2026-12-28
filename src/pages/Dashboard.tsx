@@ -1,9 +1,12 @@
+import { useClasses } from '../classes/useClasses'
+import { ClassName } from '../classes/ClassName'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { sections } from '../app/sections'
 import hills from '../assets/hills.svg'
 
 export function Dashboard() {
+  const { active, status } = useClasses()
   return (
     <>
       <title>Dashboard | Grove</title>
@@ -15,6 +18,25 @@ export function Dashboard() {
           <p className="mt-3 text-accent">Your academic workspace.</p>
         </div>
       </div>
+      <section className="mt-8" aria-label="Active classes">
+        <div className="flex items-center justify-between">
+          <h2 className="text-section">Active classes</h2>
+          <Link className="py-3 text-accent hover:underline" to="/classes">Manage classes</Link>
+        </div>
+        {status || !active.length ? (
+          <p className="text-muted">{status || 'No active classes yet.'}</p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {active.map(course => (
+              <Link key={course.id} to={`/classes/${course.id}`}
+                className="rounded-md border border-divider bg-surface p-3 hover:border-accent">
+                <ClassName course={course} />
+                <p className="mt-1 pl-5 text-secondary wrap-anywhere text-muted">{course.semester}</p>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
       <h2 className="mt-10 mb-5 text-section">Quick access</h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {sections.map(({ name, path, icon: Icon, color, description }) => (

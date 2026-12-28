@@ -5,7 +5,7 @@ and college students.
 
 ## Grove frontend
 
-A React and TypeScript starter for a student workspace. The dashboard links to six placeholder sections. Everything runs locally in the browser, with no accounts, API keys or backend required.
+A React and TypeScript starter for a student workspace. The dashboard shows active classes and links to the other workspace sections. Everything runs locally in the browser, with no accounts, API keys or backend required.
 
 ## Local development
 
@@ -18,7 +18,20 @@ npm run dev
 
 Open the local URL printed by Vite. Stop the server with Ctrl+C.
 
+## Classes
+
+Use `/classes` to create, search and filter classes. A name and semester are required.
+Open a class at `/classes/:id` to view its overview. Materials and activity sections are placeholders.
+Archiving hides a class from the dashboard and sidebar. Restore it through the Archived filter.
+Confirmed deletion is permanent.
+
+The local repository stores classes under `grove.classes.v1` in this browser on this origin.
+Clearing site data removes them. There is no server backup or device sync. If the collection is unreadable,
+Grove preserves the original value and blocks changes. Use localhost or HTTPS for UUID generation.
+
 ## Validation
+
+- `node --test tests/classes.test.mjs` checks class persistence, validation and malformed data handling.
 
 - `npm run lint` checks TypeScript and React Hooks rules with zero warnings allowed.
 - `npm run typecheck` checks the app and Vite configuration without emitting files.
@@ -32,6 +45,7 @@ Check the dashboard at `/`, follow each quick access link, reload the destinatio
 - `src/main.tsx` mounts React and BrowserRouter.
 - `src/app/` defines routes and shared section metadata.
 - `src/layouts/` holds persistent navigation and the route outlet.
+- `src/classes/` contains class views, shared state and the asynchronous repository interface.
 - `src/pages/` contains the dashboard and shared placeholder.
 - `src/styles.css` defines Tailwind theme values and global styles. Local artwork lives in `src/assets/`.
 
