@@ -1,27 +1,21 @@
+import { useSearchParams } from 'react-router'
+import { monday, shift } from './week'
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { button, PlannerFeedback, primary } from './Editor'
 import { Entries, EntryLink } from './Entries'
-import { localDay } from './repository'
+import { localDay, validDate } from './repository'
 import { usePlanner } from './usePlanner'
-
-function shift(date: Date, days: number) {
-  const result = new Date(date)
-  result.setDate(result.getDate() + days)
-  return result
-}
-
-function monday(date: Date) {
-  return shift(date, -((date.getDay() + 6) % 7))
-}
 
 const short = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' })
 const long = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
 
 export function Calendar() {
   const planner = usePlanner()
-  const [selected, setSelected] = useState(() => localDay(new Date()))
-  const [weekly, setWeekly] = useState(false)
+  const [params] = useSearchParams()
+  const week = params.get('week') ?? ''
+  const [selected, setSelected] = useState(() => validDate(week) ? week : localDay(new Date()))
+  const [weekly, setWeekly] = useState(() => validDate(week))
   const date = new Date(selected + 'T12:00')
   const first = new Date(date)
   first.setDate(1)
