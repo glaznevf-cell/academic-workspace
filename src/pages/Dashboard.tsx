@@ -1,22 +1,35 @@
 import { useClasses } from '../classes/useClasses'
 import { ClassName } from '../classes/ClassName'
-import { ArrowUpRight } from 'lucide-react'
+import { Entries } from '../planner/Entries'
+import { PlannerFeedback } from '../planner/Editor'
+import { usePlanner } from '../planner/usePlanner'
+import { category, localDay } from '../planner/repository'
 import { Link } from 'react-router'
 import { sections } from '../app/sections'
-import hills from '../assets/hills.svg'
+
 
 export function Dashboard() {
   const { active, status } = useClasses()
+  const planner = usePlanner()
+  const upcoming = planner.tasks.filter(t => category(t, planner.now) === 'Upcoming')
+  const groups = [
+    { title: 'Upcoming assignments', items: upcoming, empty: 'No upcoming assignments.' },
+    { title: 'Overdue assignments', items: planner.tasks.filter(t => category(t, planner.now) === 'Overdue'), empty: 'Nothing overdue.' },
+    { title: 'Upcoming tests and exams', items: upcoming.filter(t => t.type === 'Test' || t.type === 'Exam'), empty: 'No tests or exams scheduled.' },
+    { title: 'Today’s events', items: planner.entries.filter(e => e.kind === 'event' && e.date === localDay(planner.now)), empty: 'No events today.' },
+  ]
   return (
     <>
       <title>Dashboard | Grove</title>
       <h1 className="text-page">Dashboard</h1>
-      <div className="relative mt-7 flex min-h-56 items-center overflow-hidden rounded-3xl bg-banner px-7 sm:px-10">
-        <img src={hills} alt="" className="absolute right-0 bottom-0 w-3/4 lg:w-3/5" />
-        <div className="relative mb-20 sm:mb-12 lg:mb-0">
-          <p className="font-serif text-4xl tracking-tight lg:text-5xl">Welcome to Grove</p>
-          <p className="mt-3 text-accent">Your academic workspace.</p>
-        </div>
+      <PlannerFeedback planner={planner} />
+      <div className="mt-7 grid gap-x-8 gap-y-6 lg:grid-cols-2">
+        {groups.map(group => (
+          <section key={group.title} aria-label={group.title}>
+            <h2 className="border-b border-divider pb-2 text-section">{group.title}</h2>
+            <Entries planner={planner} items={group.items} empty={group.empty} />
+          </section>
+        ))}
       </div>
       <section className="mt-8" aria-label="Active classes">
         <div className="flex items-center justify-between">
@@ -37,19 +50,11 @@ export function Dashboard() {
           </div>
         )}
       </section>
-      <h2 className="mt-10 mb-5 text-section">Quick access</h2>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {sections.map(({ name, path, icon: Icon, color, description }) => (
-          <Link key={path} to={path} className="group rounded-2xl border border-divider bg-surface p-6 hover:border-accent">
-            <div className="flex justify-between">
-              <Icon size={46} className={'rounded-xl p-3 ' + color} aria-hidden />
-              <ArrowUpRight size={19} className="text-muted group-hover:text-accent" aria-hidden />
-            </div>
-            <h3 className="mt-5 text-item">{name}</h3>
-            <p className="mt-1 text-sm text-muted">{description}</p>
-          </Link>
+      <nav aria-label="Quick access" className="mt-8 flex flex-wrap gap-x-5 border-t border-divider">
+        {sections.map(({ name, path }) => (
+          <Link key={path} to={path} className="py-3 text-accent hover:underline">{name}</Link>
         ))}
-      </div>
+      </nav>
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { ClassAssignments } from '../planner/Assignments'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ClassActions, field } from './ClassActions'
@@ -58,7 +59,7 @@ export function Classes() {
   )
 }
 
-const topics = ['Assignments', 'Notes and uploaded documents', 'Learning concepts',
+const topics = ['Notes and uploaded documents', 'Learning concepts',
   'Recommended resources', 'Study activity and statistics']
 
 export function Workspace() {
@@ -85,6 +86,7 @@ export function Workspace() {
             </p>
             {course.description && <p className="mt-3 whitespace-pre-wrap">{course.description}</p>}
           </section>
+          <ClassAssignments key={course.id} classId={course.id} />
           {topics.map(topic => (
             <section key={topic} className="flex flex-wrap justify-between gap-2 border-b border-divider py-4">
               <h2 className="text-item">{topic}</h2>

@@ -29,9 +29,23 @@ The local repository stores classes under `grove.classes.v1` in this browser on 
 Clearing site data removes them. There is no server backup or device sync. If the collection is unreadable,
 Grove preserves the original value and blocks changes. Use localhost or HTTPS for UUID generation.
 
+## Assignments and calendar
+
+Use `/assignments` or a class workspace to add work. Select a title to edit or delete it.
+The list defaults to earliest deadline first. Priority sorts high first and creation date sorts newest first.
+Class deletion keeps assignments with a missing-class label. Edit an assignment to link it to another class.
+
+Use `/calendar` to switch between Monday-based weeks and months. Select a day to see its agenda or add an event.
+Events are all-day or timed within a single day, with an optional end time. Times use the browser’s local clock.
+Untimed assignments remain upcoming through the end of their due date.
+
+The planner stores assignments and independent events in `grove.planner.v1`.
+Calendar deadlines and dashboard lists read the same assignment records. Reload to pick up edits from another tab.
+Unreadable collections are preserved and writes are blocked until the underlying storage problem is resolved.
+
 ## Validation
 
-- `node --test tests/classes.test.mjs` checks class persistence, validation and malformed data handling.
+- `node --test tests/*.test.mjs` checks class and planner persistence, validation and malformed data handling.
 
 - `npm run lint` checks TypeScript and React Hooks rules with zero warnings allowed.
 - `npm run typecheck` checks the app and Vite configuration without emitting files.
@@ -46,6 +60,7 @@ Check the dashboard at `/`, follow each quick access link, reload the destinatio
 - `src/app/` defines routes and shared section metadata.
 - `src/layouts/` holds persistent navigation and the route outlet.
 - `src/classes/` contains class views, shared state and the asynchronous repository interface.
+- `src/planner/` contains the shared editor, calendar, assignment views and typed schedule repository.
 - `src/pages/` contains the dashboard and shared placeholder.
 - `src/styles.css` defines Tailwind theme values and global styles. Local artwork lives in `src/assets/`.
 

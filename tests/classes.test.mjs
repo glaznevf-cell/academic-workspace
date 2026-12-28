@@ -1,25 +1,9 @@
+import { storage } from './storage.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { classRepository as classes } from '../src/classes/repository.ts'
 
 const details = { name: 'Test', semester: 'Test', teacher: '', description: '', color: '#abcdef' }
-
-function storage(t, initial = null) {
-  let raw = initial
-  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    value: {
-      getItem: () => raw,
-      setItem: (_, value) => { raw = value },
-    },
-  })
-  t.after(() => {
-    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
-    else delete globalThis.localStorage
-  })
-  return () => raw
-}
 
 test('class changes preserve identity and other records', async t => {
   storage(t)
