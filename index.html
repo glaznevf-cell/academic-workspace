@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Set the palette before the first paint, including on direct route visits.
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("grove.theme") || "light"
+      } catch { /* Storage may be disabled. CSS defaults to light. */ }
+    </script>
     <title>Grove</title>
   </head>
   <body>

@@ -6,23 +6,23 @@ const navigation = [{ path: '/', name: 'Dashboard', icon: LayoutDashboard }, ...
 
 export function AppLayout() {
   return (
-    <div className="min-h-screen md:flex">
-      <aside className="bg-forest p-4 text-white md:w-60 md:shrink-0 md:p-5">
-        <div className="flex items-center gap-3 px-3 text-2xl font-semibold tracking-tight md:mt-4">
-          <Trees className="text-[#d4ee9b]" size={32} aria-hidden /> Grove
+    <div className="min-h-dvh md:flex">
+      <aside className="border-divider bg-sidebar px-2 pt-3 pb-1 border-b md:sticky md:top-0 md:flex md:h-dvh md:w-56 md:shrink-0 md:flex-col md:border-r md:border-b-0 md:px-3 md:py-4">
+        <div className="flex items-center gap-2 px-3 text-lg font-semibold tracking-tight">
+          <Trees className="text-accent" size={21} strokeWidth={1.75} aria-hidden /> Grove
         </div>
-        <nav aria-label="Workspace" className="mt-4 flex gap-1 overflow-auto p-1 md:mt-12 md:flex-col md:gap-2">
+        <nav aria-label="Workspace" className="mt-2 flex gap-0.5 overflow-auto p-1 md:mt-6 md:flex-1 md:flex-col">
           {navigation.map(({ path, name, icon: Icon }) => (
             <NavLink key={path} to={path} className={({ isActive }) =>
-              'flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ' +
-              (isActive ? 'bg-[#d4ee9b] text-forest' : 'text-white/85 hover:bg-white/10')
+              'flex min-h-11 shrink-0 items-center gap-2.5 rounded-md px-2 text-item md:min-h-9 md:last:mt-auto ' +
+              (isActive ? 'bg-selected text-accent font-semibold' : 'text-muted hover:bg-hover hover:text-ink')
             }>
-              <Icon size={19} aria-hidden /> {name}
+              <Icon size={17} strokeWidth={1.75} aria-hidden /> {name}
             </NavLink>
           ))}
         </nav>
       </aside>
-      <main className="mx-auto w-full max-w-6xl min-w-0 p-5 sm:p-9 lg:p-14">
+      <main className="mx-auto w-full max-w-7xl min-w-0 p-5 md:p-8 lg:px-10">
         <Outlet />
       </main>
     </div>
